@@ -1,0 +1,252 @@
+{
+ "app": "10059166-70b0-4d53-af91-50bb67298b45",
+ "sources": [
+  {
+   "id": "rtt",
+   "name": "RTT waiting times (full extracts, provider × treatment function)",
+   "page": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/",
+   "cadence": "monthly, 2nd Thursday",
+   "period": "2026-10",
+   "raw": [
+    "rtt_lines.txt",
+    "rtt_q.json",
+    "tf.txt"
+   ],
+   "builds": [
+    "series_res.js (build_res.py)",
+    "series_spec.js (build_spec.py)",
+    "proj.js uses these; qprev not affected"
+   ]
+  },
+  {
+   "id": "ae",
+   "name": "A&E attendances and emergency admissions",
+   "page": "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/",
+   "cadence": "monthly, 2nd Thursday",
+   "period": "2026-11",
+   "raw": [
+    "trend/ae.json"
+   ],
+   "builds": [
+    "flow/series.js, flow/trend.js, quality/series.js (build_trend.py)"
+   ]
+  },
+  {
+   "id": "corr",
+   "name": "Corridor care and UEC daily sitrep (ambulance handovers)",
+   "page": "https://www.england.nhs.uk/statistics/statistical-work-areas/uec-sitrep/",
+   "cadence": "monthly",
+   "period": "2026-11",
+   "raw": [
+    "trend (corridor series)",
+    "flow/data.js"
+   ],
+   "builds": [
+    "flow/data.js, flow/series.js, flow/trend.js, series_fc.js (build_fc.js)"
+   ]
+  },
+  {
+   "id": "disch",
+   "name": "Acute discharge situation report (patients ready to leave, delays)",
+   "page": "https://www.england.nhs.uk/statistics/statistical-work-areas/discharge-delays-acute-data/",
+   "cadence": "monthly",
+   "period": "2026-11",
+   "raw": [
+    "trend/nctr.json",
+    "flow/data.js"
+   ],
+   "builds": [
+    "flow/data.js, flow/trend.js, series_fc.js"
+   ]
+  },
+  {
+   "id": "beds",
+   "name": "KH03 bed availability and occupancy",
+   "page": "https://www.england.nhs.uk/statistics/statistical-work-areas/bed-availability-and-occupancy/",
+   "cadence": "quarterly",
+   "period": "2026-Q2 (Jul–Sep 2026)",
+   "raw": [
+    "trend/kh03.json"
+   ],
+   "builds": [
+    "flow/data.js, flow/series.js"
+   ]
+  },
+  {
+   "id": "cwt",
+   "name": "Cancer waiting times",
+   "page": "https://www.england.nhs.uk/statistics/statistical-work-areas/cancer-waiting-times/",
+   "cadence": "monthly",
+   "period": "2026-10",
+   "raw": [
+    "quality/series.js (fds, c31, c62)"
+   ],
+   "builds": [
+    "quality/data.js, quality/series.js, qprev.js"
+   ]
+  },
+  {
+   "id": "shmi",
+   "name": "Summary Hospital-level Mortality Indicator",
+   "page": "https://digital.nhs.uk/data-and-information/publications/statistical/shmi",
+   "cadence": "monthly",
+   "period": "Aug 2025 – Jul 2026",
+   "raw": [
+    "quality/data.js (shmi, hist)"
+   ],
+   "builds": [
+    "quality/data.js"
+   ]
+  },
+  {
+   "id": "fft",
+   "name": "Friends and Family Test",
+   "page": "https://www.england.nhs.uk/fft/friends-and-family-test-data/",
+   "cadence": "monthly",
+   "period": "2026-10",
+   "raw": [
+    "quality/data.js (fft)"
+   ],
+   "builds": [
+    "quality/data.js"
+   ]
+  },
+  {
+   "id": "hcai",
+   "name": "Healthcare-associated infections (UKHSA)",
+   "page": "https://www.gov.uk/government/statistics/mrsa-mssa-and-gram-negative-bacteraemia-and-cdi-monthly-data-2026-to-2027",
+   "cadence": "monthly",
+   "period": "2026-10",
+   "raw": [
+    "trend/hcai.json"
+   ],
+   "builds": [
+    "quality/series.js"
+   ]
+  },
+  {
+   "id": "msds",
+   "name": "Maternity Services Data Set",
+   "page": "https://digital.nhs.uk/data-and-information/publications/statistical/maternity-services-monthly-statistics",
+   "cadence": "monthly",
+   "period": "2026-10",
+   "raw": [
+    "trend/msds.json"
+   ],
+   "builds": [
+    "quality/series.js"
+   ]
+  },
+  {
+   "id": "cqc",
+   "name": "CQC ratings",
+   "page": "https://www.cqc.org.uk/",
+   "cadence": "check weekly",
+   "period": "read 2026-12-16",
+   "raw": [
+    "quality/data.js (cqc)"
+   ],
+   "builds": [
+    "quality/data.js"
+   ]
+  },
+  {
+   "id": "nof",
+   "name": "NHS Oversight Framework acute trust data",
+   "page": "https://www.england.nhs.uk/nhs-oversight-framework/",
+   "cadence": "quarterly",
+   "period": "Q2 2026/27",
+   "raw": [
+    "nof_q2_wide.csv"
+   ],
+   "builds": [
+    "series_res.js (build_res.py), quality/data.js (nof)"
+   ]
+  },
+  {
+   "id": "fin",
+   "name": "NHS financial performance reports (provider and system, year to date)",
+   "page": "https://www.england.nhs.uk/financial-accounting-and-reporting/",
+   "cadence": "quarterly",
+   "period": "Q2 2026/27 (Apr–Sep 2026)",
+   "raw": [
+    "fin_q.json",
+    "fin_q2_2627.csv"
+   ],
+   "builds": [
+    "series_res.js (build_res.py)"
+   ]
+  },
+  {
+   "id": "wf",
+   "name": "NHS Workforce Statistics (trusts and core organisations CSV)",
+   "page": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics",
+   "cadence": "monthly, last Thursday",
+   "period": "2026-09",
+   "raw": [
+    "wf_lines.txt",
+    "ws.txt",
+    "tert.json (W, M)"
+   ],
+   "builds": [
+    "series_res.js, series_spec.js (build_res.py, build_spec.py), series_tert.js"
+   ]
+  },
+  {
+   "id": "sick",
+   "name": "NHS Sickness Absence Rates",
+   "page": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-sickness-absence-rates",
+   "cadence": "monthly",
+   "period": "2026-08",
+   "raw": [
+    "sick_lines.txt"
+   ],
+   "builds": [
+    "series_res.js"
+   ]
+  },
+  {
+   "id": "mar",
+   "name": "Monthly Activity Return (day cases)",
+   "page": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-episode-statistics-for-admitted-patient-care-outpatient-and-accident-and-emergency-data",
+   "cadence": "monthly",
+   "period": "2026-09",
+   "raw": [
+    "mar.txt"
+   ],
+   "builds": [
+    "series_sg.js (build_sg.py)"
+   ]
+  },
+  {
+   "id": "hes",
+   "name": "Hospital Admitted Patient Care Activity (provider level analysis)",
+   "page": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity",
+   "cadence": "yearly (September)",
+   "period": "2025-26",
+   "raw": [
+    "surg.txt",
+    "los.txt",
+    "tert.json (X)"
+   ],
+   "builds": [
+    "series_sg.js, series_tert.js"
+   ]
+  },
+  {
+   "id": "audits",
+   "name": "National clinical audits (NHFD, NBOCA, SSNAP)",
+   "page": "https://www.nhfd.co.uk/ ; https://www.natcan.org.uk/ ; https://www.strokeaudit.org/",
+   "cadence": "yearly / quarterly (SSNAP)",
+   "period": "NHFD 2025 report; NBOCA 2026; SSNAP Jan–Mar 2026",
+   "raw": [
+    "nhfd.txt",
+    "nboca.txt",
+    "quality/data.js (ssnap, nhfd)"
+   ],
+   "builds": [
+    "series_sg.js, quality/data.js"
+   ]
+  }
+ ]
+}

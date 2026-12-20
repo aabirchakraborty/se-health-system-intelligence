@@ -1,0 +1,23 @@
+ENG,England (150 hospitals),64953,15.8,19.2,16,19
+CGH,RXC,Conquest Hospital,680,20,24
+DVH,RN7,Darent Valley Hospital,263,17,17
+ESU,RTP,East Surrey Hospital,554,17,20
+FRM,RDU,Frimley Park Hospital,489,19,31
+HOR,RTH,Horton General Hospital,372,14,16
+IOW,R1F,St Mary's Hospital Newport,271,15,16
+MDW,RPA,Medway Maritime Hospital,367,18,18
+NHH,RN5,North Hampshire Hospital,497,16,18
+QAP,RHU,Queen Alexandra Hospital,783,16,16
+QEQ,RVV,Queen Elizabeth the Queen Mother Hospital,499,14,15
+RAD,RTH,John Radcliffe Hospital,419,13,14
+RBE,RHW,Royal Berkshire Hospital,493,15,15
+RSC,RYR,Royal Sussex County Hospital,638,19,20
+RSU,RA2,Royal Surrey County Hospital,327,11,19
+SGH,RHM,Southampton General Hospital,783,17,19
+SMV,RXQ,Stoke Mandeville Hospital,369,17,23
+SPH,RTK,St Peter's Hospital,419,19,19
+STR,RYR,St Richards Hospital,415,18,20
+TUN,RWF,Tunbridge Wells Hospital,210,15,15
+WEX,RDU,Wexham Park Hospital,457,16,16
+WHH,RVV,William Harvey Hospital,521,16,16
+WRG,RYR,Worthing Hospital,491,21,23

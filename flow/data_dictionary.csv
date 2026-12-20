@@ -1,0 +1,236 @@
+dataset,field,meaning,source,period
+flow,level,"Row level: England, Region, ICB, Trust or Council","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,code,"ODS organisation code (trust, ICB) or region/England code","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,trust,Organisation name,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,icb,ICB the row belongs to (ODS code),"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,handovers,"Ambulance arrivals with a handover time, month total","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,handovers_over30,Handovers over 30 minutes,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,handovers_over60,Handovers over 60 minutes,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,handover_mean_min,"Mean handover time, minutes","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,hours_lost_over30,Ambulance hours lost beyond 30 minutes,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,ae_4h,Share of A&E attendances seen within 4 hours (all types),"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,ae_12h,Share of type 1 attendances over 12 hours from arrival,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,corridor_ed,"ED patients in a corridor over 45 minutes in 24 hours, daily average","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,corridor_ward,"Ward patients outside a bed space at 8am, daily average","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,ga_beds,General and acute beds available (KH03),"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,ga_occupied,General and acute beds occupied (KH03),"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,nctr,"Patients not meeting criteria to reside still in hospital, daily average","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,patients_p0,Patients delayed on pathway 0,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,patients_p1,Patients delayed on pathway 1,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,patients_p2,Patients delayed on pathway 2,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,patients_p3,Patients delayed on pathway 3,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,days_p0,"Delayed bed days, pathway 0","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,days_p1,"Delayed bed days, pathway 1","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,days_p2,"Delayed bed days, pathway 2","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,days_p3,"Delayed bed days, pathway 3","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,avg_delay_p0,"Average delay, pathway 0, days","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,avg_delay_p1,"Average delay, pathway 1, days","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,avg_delay_p2,"Average delay, pathway 2, days","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,avg_delay_p3,"Average delay, pathway 3, days","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,avg_delay_all,"Average delay, all pathways","Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,r_hosp,Delay reason group: hospital process,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,r_hub,Delay reason group: transfer of care hub / assessment,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,r_p1,Delay reason group: waiting for P1 care at home,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,r_p2,Delay reason group: waiting for P2 rehab/step-down bed,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,r_p3,Delay reason group: waiting for P3 care home,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,r_cap_other,Delay reason group: other capacity,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,r_wellbeing,Delay reason group: patient/family choice and wellbeing,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+flow,r_interface,Delay reason group: interface with other organisations,"Several: see guide (A&E, handovers, corridor care, KH03, discharge sitrep)",October 2026 (KH03 Jul–Sep 2026)
+detail,code,"ODS organisation code (trust, ICB) or region/England code","A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,abd14,Patients in hospital 14+ days,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,abd21,Patients in hospital 21+ days,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,abd7,"Patients in hospital 7+ days, daily average","A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,adm_t1,Emergency admissions via type 1 A&E,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,att_oth,Other A&E/UTC attendances,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,att_t1,Type 1 A&E attendances,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,att_t2,Type 2 attendances,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,br_oth,Other breaches,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,br_t1,Type 1 4-hour breaches,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,br_t2,Type 2 breaches,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r01,Estimated cost of delay reason 01 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r02,Estimated cost of delay reason 02 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r03,Estimated cost of delay reason 03 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r04,Estimated cost of delay reason 04 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r05,Estimated cost of delay reason 05 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r06,Estimated cost of delay reason 06 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r07,Estimated cost of delay reason 07 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r08,Estimated cost of delay reason 08 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r09,Estimated cost of delay reason 09 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r10,Estimated cost of delay reason 10 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r11,Estimated cost of delay reason 11 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r12,Estimated cost of delay reason 12 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r13,Estimated cost of delay reason 13 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r14,Estimated cost of delay reason 14 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r15,Estimated cost of delay reason 15 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r16,Estimated cost of delay reason 16 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r17,Estimated cost of delay reason 17 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r18,Estimated cost of delay reason 18 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r19,Estimated cost of delay reason 19 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r20,Estimated cost of delay reason 20 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r21,Estimated cost of delay reason 21 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r22,Estimated cost of delay reason 22 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r23,Estimated cost of delay reason 23 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r24,Estimated cost of delay reason 24 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r25,Estimated cost of delay reason 25 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r26,Estimated cost of delay reason 26 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r27,Estimated cost of delay reason 27 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r28,Estimated cost of delay reason 28 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r29,Estimated cost of delay reason 29 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r30,Estimated cost of delay reason 30 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r31,Estimated cost of delay reason 31 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r32,Estimated cost of delay reason 32 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r33,Estimated cost of delay reason 33 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r34,Estimated cost of delay reason 34 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r35,Estimated cost of delay reason 35 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r36,Estimated cost of delay reason 36 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,c_r37,Estimated cost of delay reason 37 (sitrep reason code),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,cc_ed_days0,Days in month with no ED corridor care,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,cc_ed_max,Highest daily ED corridor count,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,cc_ed_min,Lowest daily ED corridor count,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,cc_wd_days0,Days with no ward corridor care,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,cc_wd_max,Highest daily ward count,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,cc_wd_min,Lowest daily ward count,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,cost_total,Estimated cost of delayed bed days (bed days × unit cost),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,dbd7,Delayed bed days for patients staying 7+ days,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,dest1,Discharges to destination code 1 (discharge sitrep),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,dest2,Discharges to destination code 2 (discharge sitrep),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,dest3,Discharges to destination code 3 (discharge sitrep),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,dest4,Discharges to destination code 4 (discharge sitrep),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,dest5,Discharges to destination code 5 (discharge sitrep),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,dest6,Discharges to destination code 6 (discharge sitrep),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,dest7,Discharges to destination code 7 (discharge sitrep),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,dest8,Discharges to destination code 8 (discharge sitrep),"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,disch_day,Discharges per day,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,dta_12,Waits over 12 hours from decision to admit,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,dta_4_12,Waits 4–12 hours from decision to admit,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,h15,Handovers over 15 minutes,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,h30,Handovers over 30 minutes,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,h45,Handovers over 45 minutes,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,h60,Handovers over 60 minutes,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,h_known,Handovers with a recorded time,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,h_unknown,Handovers with no recorded time,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,nctr_day,Patients becoming not-criteria-to-reside per day,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,nctr_rem_day,NCTR patients remaining after the day’s discharges,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r01,Patients 7+ days delayed for sitrep reason code 01,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r02,Patients 7+ days delayed for sitrep reason code 02,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r03,Patients 7+ days delayed for sitrep reason code 03,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r04,Patients 7+ days delayed for sitrep reason code 04,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r05,Patients 7+ days delayed for sitrep reason code 05,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r06,Patients 7+ days delayed for sitrep reason code 06,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r07,Patients 7+ days delayed for sitrep reason code 07,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r08,Patients 7+ days delayed for sitrep reason code 08,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r09,Patients 7+ days delayed for sitrep reason code 09,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r10,Patients 7+ days delayed for sitrep reason code 10,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r11,Patients 7+ days delayed for sitrep reason code 11,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r12,Patients 7+ days delayed for sitrep reason code 12,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r13,Patients 7+ days delayed for sitrep reason code 13,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r14,Patients 7+ days delayed for sitrep reason code 14,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r15,Patients 7+ days delayed for sitrep reason code 15,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r16,Patients 7+ days delayed for sitrep reason code 16,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r17,Patients 7+ days delayed for sitrep reason code 17,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r18,Patients 7+ days delayed for sitrep reason code 18,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r19,Patients 7+ days delayed for sitrep reason code 19,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r20,Patients 7+ days delayed for sitrep reason code 20,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r21,Patients 7+ days delayed for sitrep reason code 21,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r22,Patients 7+ days delayed for sitrep reason code 22,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r23,Patients 7+ days delayed for sitrep reason code 23,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r24,Patients 7+ days delayed for sitrep reason code 24,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r25,Patients 7+ days delayed for sitrep reason code 25,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r26,Patients 7+ days delayed for sitrep reason code 26,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r27,Patients 7+ days delayed for sitrep reason code 27,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r28,Patients 7+ days delayed for sitrep reason code 28,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r29,Patients 7+ days delayed for sitrep reason code 29,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r30,Patients 7+ days delayed for sitrep reason code 30,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r31,Patients 7+ days delayed for sitrep reason code 31,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r32,Patients 7+ days delayed for sitrep reason code 32,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r33,Patients 7+ days delayed for sitrep reason code 33,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r34,Patients 7+ days delayed for sitrep reason code 34,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r35,Patients 7+ days delayed for sitrep reason code 35,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r36,Patients 7+ days delayed for sitrep reason code 36,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+detail,r37,Patients 7+ days delayed for sitrep reason code 37,"A&E monthly, handovers, corridor care sitrep, acute discharge sitrep",October 2026
+community,level,"Row level: England, Region, ICB, Trust or Council",Intermediate care data collection,October 2026
+community,code,"ODS organisation code (trust, ICB) or region/England code",Intermediate care data collection,October 2026
+community,name,Organisation name,Intermediate care data collection,October 2026
+community,icb,ICB the row belongs to (ODS code),Intermediate care data collection,October 2026
+community,acute_p2_wait,"Average wait in acute for a P2 bed, days",Intermediate care data collection,October 2026
+community,beds,Intermediate care beds,Intermediate care data collection,October 2026
+community,occupied,Intermediate care beds occupied,Intermediate care data collection,October 2026
+community,admissions,Admissions to intermediate care,Intermediate care data collection,October 2026
+community,discharges,Discharges,Intermediate care data collection,October 2026
+community,nctr,"Patients not meeting criteria to reside still in hospital, daily average",Intermediate care data collection,October 2026
+community,extra_days,Excess days beyond planned length of stay,Intermediate care data collection,October 2026
+community,los21,Stays over 21 days,Intermediate care data collection,October 2026
+community,los42,Stays over 42 days,Intermediate care data collection,October 2026
+community,d_p0,Discharges from intermediate care to pathway 0,Intermediate care data collection,October 2026
+community,d_p1,Discharges from intermediate care to pathway 1,Intermediate care data collection,October 2026
+community,d_p2,Discharges from intermediate care to pathway 2,Intermediate care data collection,October 2026
+community,d_p3,Discharges from intermediate care to pathway 3,Intermediate care data collection,October 2026
+community,d_acute,Discharges back to acute,Intermediate care data collection,October 2026
+community,d_died,Died in service,Intermediate care data collection,October 2026
+community,r_p1,Delay reason group: waiting for P1 care at home,Intermediate care data collection,October 2026
+community,r_p2,Delay reason group: waiting for P2 rehab/step-down bed,Intermediate care data collection,October 2026
+community,r_p3,Delay reason group: waiting for P3 care home,Intermediate care data collection,October 2026
+community,r_assess,Delay: awaiting assessment,Intermediate care data collection,October 2026
+community,r_equip,Delay: awaiting equipment,Intermediate care data collection,October 2026
+community,r_internal,Delay: internal process,Intermediate care data collection,October 2026
+community,r_other,Delay: other,Intermediate care data collection,October 2026
+councils,council,Local authority name,Discharge ready date statistics,September 2026
+councils,icb,ICB the row belongs to (ODS code),Discharge ready date statistics,September 2026
+councils,discharges,Discharges,Discharge ready date statistics,September 2026
+councils,delayed_bed_days,Delayed bed days (discharge ready date to discharge),Discharge ready date statistics,September 2026
+councils,share_delayed,Share of discharges delayed,Discharge ready date statistics,September 2026
+councils,share_21plus,Share of discharges delayed 21+ days,Discharge ready date statistics,September 2026
+councils,avg_delay_if_delayed,"Average delay where delayed, days",Discharge ready date statistics,September 2026
+catchment,trust_code,Trust ODS code,Discharge ready date statistics,September 2026
+catchment,council,Local authority name,Discharge ready date statistics,September 2026
+catchment,discharges,Discharges,Discharge ready date statistics,September 2026
+catchment,share,Share of the trust’s discharges going to this council,Discharge ready date statistics,September 2026
+trusts,org_code,Trust ODS code,Acute discharge sitrep,October 2026
+trusts,trust,Organisation name,Acute discharge sitrep,October 2026
+trusts,icb,ICB the row belongs to (ODS code),Acute discharge sitrep,October 2026
+trusts,lat,Latitude of main site (map only),Acute discharge sitrep,October 2026
+trusts,lon,Longitude of main site (map only),Acute discharge sitrep,October 2026
+trusts,patients_p0,Patients delayed on pathway 0,Acute discharge sitrep,October 2026
+trusts,patients_p1,Patients delayed on pathway 1,Acute discharge sitrep,October 2026
+trusts,patients_p2,Patients delayed on pathway 2,Acute discharge sitrep,October 2026
+trusts,patients_p3,Patients delayed on pathway 3,Acute discharge sitrep,October 2026
+trusts,days_p0,"Delayed bed days, pathway 0",Acute discharge sitrep,October 2026
+trusts,days_p1,"Delayed bed days, pathway 1",Acute discharge sitrep,October 2026
+trusts,days_p2,"Delayed bed days, pathway 2",Acute discharge sitrep,October 2026
+trusts,days_p3,"Delayed bed days, pathway 3",Acute discharge sitrep,October 2026
+trusts,days_all,"Delayed bed days, all pathways",Acute discharge sitrep,October 2026
+trusts,avg_delay_p0,"Average delay, pathway 0, days",Acute discharge sitrep,October 2026
+trusts,avg_delay_p1,"Average delay, pathway 1, days",Acute discharge sitrep,October 2026
+trusts,avg_delay_p2,"Average delay, pathway 2, days",Acute discharge sitrep,October 2026
+trusts,avg_delay_p3,"Average delay, pathway 3, days",Acute discharge sitrep,October 2026
+trusts,avg_delay_all,"Average delay, all pathways",Acute discharge sitrep,October 2026
+regions,region,NHS England region,Acute discharge sitrep,October 2026
+regions,days_p0,"Delayed bed days, pathway 0",Acute discharge sitrep,October 2026
+regions,days_p1,"Delayed bed days, pathway 1",Acute discharge sitrep,October 2026
+regions,days_p2,"Delayed bed days, pathway 2",Acute discharge sitrep,October 2026
+regions,days_p3,"Delayed bed days, pathway 3",Acute discharge sitrep,October 2026
+regions,days_all,"Delayed bed days, all pathways",Acute discharge sitrep,October 2026
+regions,avg_delay_p0,"Average delay, pathway 0, days",Acute discharge sitrep,October 2026
+regions,avg_delay_p1,"Average delay, pathway 1, days",Acute discharge sitrep,October 2026
+regions,avg_delay_p2,"Average delay, pathway 2, days",Acute discharge sitrep,October 2026
+regions,avg_delay_p3,"Average delay, pathway 3, days",Acute discharge sitrep,October 2026
+regions,avg_delay_all,"Average delay, all pathways",Acute discharge sitrep,October 2026
+england_trusts,code,"ODS organisation code (trust, ICB) or region/England code","Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,region,NHS England region,"Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,icb,ICB the row belongs to (ODS code),"Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,cc_ed,"ED corridor care, daily average","Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,cc_bed,"Ward corridor care, daily average","Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,nctr,"Patients not meeting criteria to reside still in hospital, daily average","Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,ga_avail,G&A beds available,"Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,ga_occ,G&A beds occupied,"Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,dd_p0,"Delayed days, pathway 0","Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,dd_p1,"Delayed days, pathway 1","Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,dd_p2,"Delayed days, pathway 2","Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,dd_p3,"Delayed days, pathway 3","Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+england_trusts,dd_all,"Delayed days, all pathways","Corridor care sitrep, KH03, acute discharge sitrep",October 2026
+carebeds,council,Local authority name,CQC care directory; ONS mid-year estimates,December 2026; mid-2025
+carebeds,icb,ICB the row belongs to (ODS code),CQC care directory; ONS mid-year estimates,December 2026; mid-2025
+carebeds,p75,Population aged 75+ (ONS mid-2025),CQC care directory; ONS mid-year estimates,December 2026; mid-2025
+carebeds,p85,Population aged 85+ (ONS mid-2025),CQC care directory; ONS mid-year estimates,December 2026; mid-2025
+carebeds,bN,CQC registered nursing home beds for older people,CQC care directory; ONS mid-year estimates,December 2026; mid-2025
+carebeds,bR,CQC registered residential home beds for older people,CQC care directory; ONS mid-year estimates,December 2026; mid-2025

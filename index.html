@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South East Health System Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#1f1e1b;font:14px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+header{background:#0f2d52;color:#fff;padding:14px 18px 0}
+header h1{margin:0;font:700 20px/1.2 system-ui,sans-serif}
+header p{margin:3px 0 10px;color:#c9d6e8;font-size:13px;max-width:70em}
+nav.dom{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav.dom::-webkit-scrollbar{display:none}
+nav.dom button{flex:0 0 auto;border:0;background:transparent;color:#c9d6e8;font:600 14px system-ui,sans-serif;padding:11px 16px 12px;cursor:pointer;border-radius:10px 10px 0 0;min-height:44px}
+nav.dom button[aria-selected=true]{background:#f3f6fa;color:#0f2d52}
+nav.dom button:hover{color:#fff}nav.dom button[aria-selected=true]:hover{color:#0f2d52}
+.wrap{max-width:1260px;margin:0 auto;padding:0 14px 36px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0 0}
+.ctl .lbl{font-weight:600;color:#0f2d52;font-size:13px}
+.areas{display:flex;flex-wrap:wrap;gap:6px}
+.areas button,.subs button{border:1px solid #c9d6e8;background:#fff;color:#0f2d52;border-radius:999px;padding:6px 12px;font:600 13px system-ui,sans-serif;cursor:pointer;min-height:34px}
+.areas button[aria-pressed=true],.subs button[aria-pressed=true]{background:#0f2d52;color:#fff;border-color:#0f2d52}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+div.ebn{background:#fdf8ec;border:1px solid #e2c27a;border-radius:12px;padding:10px 14px;margin:8px 0 12px;font-size:14px;line-height:1.5;color:#3c4757}label.uhs{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:#3c4757;cursor:pointer}
+.frame{display:block;width:100%;height:calc(100vh - 112px);min-height:560px;border:0;background:#fff}
+.pane[hidden]{display:none}
+.intro{color:#3c4757;margin:10px 0 0;max-width:72em}
+footer{color:#5f6b7a;font-size:12px;margin-top:28px;border-top:1px solid #dfe6ef;padding-top:10px}
+footer a{color:#0f4c9c}
+:focus-visible{outline:3px solid #f2b400;outline-offset:2px}
+@media (max-width:600px){header p{display:none}header h1{font-size:18px;margin-bottom:8px}.frame{height:calc(100vh - 96px)}}
+</style>
+</head>
+<body>
+<header><h1>South East Health System Intelligence</h1>
+<p>Acute inpatient providers in NHS England South East: getting patients the right care in the right place on time, and elective recovery, with costs, workforce and quality. Published data only.</p>
+<nav class="dom" role="tablist" aria-label="Domains">
+ <button role="tab" data-d="ex" aria-selected="false">Executive summary</button>
+ <button role="tab" data-d="flow" aria-selected="false">Flow</button>
+ <button role="tab" data-d="el" aria-selected="false">Elective</button>
+ <button role="tab" data-d="qual" aria-selected="false">Quality</button>
+ <button role="tab" data-d="fin" aria-selected="false">Finance</button>
+ <button role="tab" data-d="wf" aria-selected="false">Workforce</button>
+ <button role="tab" data-d="data" aria-selected="false">Data</button>
+</nav></header>
+<div class="pane" id="p-flow" hidden><iframe class="frame" title="Urgent care flow" data-src="flow/index.html"></iframe></div>
+<div class="pane" id="p-qual" hidden><iframe class="frame" title="Quality" data-src="quality/index.html"></iframe></div>
+<div class="pane" id="p-main" hidden><div class="wrap">
+ <div class="ctl"><span class="lbl">Area</span><div class="areas" id="areas" role="group" aria-label="Choose an area"></div>
+</div>
+ <div id="bar"></div>
+ <div class="subs" id="subs" role="group" aria-label="Views"></div>
+ <main id="main" aria-live="polite"></main>
+ <footer>Point at, or tap, any figure, card or table to see where it comes from. Published aggregate NHS data only; no patient-level data. Standalone versions stay available: <a href="https://claude.ai/artifact/Ew3aWfkAFo9Gr7i8EZgxfT" target="_blank" rel="noopener">urgent care flow (public)</a>, <a href="https://claude.ai/artifact/2zxS8ikzuXNGn8inyy2bPK" target="_blank" rel="noopener">quality dashboard</a>, <a href="https://claude.ai/artifact/SLfwCMMqBYUPR3oJMBqUHQ" target="_blank" rel="noopener">resources and recovery</a>.</footer>
+</div></div>
+<script src="series_base.js"></script>
+<script src="series_res.js"></script>
+<script src="series_spec.js"></script>
+<script src="trendkit.js"></script>
+<script src="proj.js"></script>
+<script src="res.js"></script>
+<script src="spec.js"></script>
+<script src="series_sg.js"></script>
+<script src="sg.js"></script>
+<script src="series_fc.js"></script>
+<script src="fc.js"></script>
+<script src="quality/data.js"></script><script src="qprev.js"></script>
+<script src="ex.js"></script>
+<script src="series_tert.js"></script>
+<script src="wfcost.js"></script>
+<script src="datahub_data.js"></script>
+<script src="datahub.js"></script>
+<script src="srctip.js"></script>
+<script>
+(function(){
+'use strict';
+const TK=window.TK,RES=window.RES,SP=window.SP,FCV=window.FCV,SGV=window.SGV,EXV=window.EXV;
+const SUBS={data:[['ov','Data']],el:[['ov','Overview'],['spec','By specialty'],['sg','Surgery: day case, stay and audits']],fin:[['ov','Overview']],wf:[['ov','Overview'],['spec','Doctors by specialty and grade'],['cost','Cost and activity: South East'],['tert','Cost and activity: tertiary centres'],['spall','Cost by specialty: all'],['speach','Cost by specialty: each'],['xsum','All measures'],['xsig','Signals']],sg:[['ov','Surgery']],ex:[['ov','Summary']],fc:[['ov','Linked forecast'],['tr','By trust'],['plan','Provider plans'],['cost','Costed plan'],['how','How it works']]};
+let st={d:'ex',sub:{el:'ov',fin:'ov',wf:'ov',x:'spec',fc:'ov'},area:'SE',hide:false};
+try{const s=JSON.parse(sessionStorage.getItem('hub')||'null');if(s)st=Object.assign(st,s);}catch(e){}
+const h=location.hash.slice(1);if(['ex','flow','el','qual','fin','wf','data'].includes(h))st.d=h;if(h==='fc'||st.d==='fc'){st.d='data';setTimeout(()=>{DHUB.set('fc','guide');render();},0);}if(h==='x'){st.d='wf';st.sub.wf='spall';}if(st.d==='x'){st.d='wf';st.sub.wf={sum:'xsum',sig:'xsig'}[st.sub.x]||'spall';}if(st.sub.wf==='xspec')st.sub.wf='spall';if(h==='sg'){st.d='el';st.sub.el='sg';}if(st.d==='sg'){st.d='el';st.sub.el='sg';}
+const save=()=>{try{sessionStorage.setItem('hub',JSON.stringify(st));}catch(e){}};
+const M=document.getElementById('main'),SB=document.getElementById('subs');
+const A=[['SE','South East'],['QRL','Hampshire and Isle of Wight'],['QKS','Kent and Medway'],['S9B9J','Surrey and Sussex'],['S0E4D','Thames Valley']];
+const areas=document.getElementById('areas');
+const drawAreas=()=>{areas.innerHTML=A.map(([k,l])=>`<button type="button" data-a="${k}" aria-pressed="${k===st.area}">${l}</button>`).join('');};drawAreas();
+areas.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;st.area=b.dataset.a;drawAreas();save();render();});
+st.hide=false;
+TK.init('hub',{base:'2026-10',onChange:()=>render(),defaultOrg:()=>RES.state().tr||st.area});
+RES.init({app:'hub',area:()=>st.area,hideUHS:()=>st.hide,rerender:()=>render(),subs:[]});
+SP.init({app:'hub',area:()=>st.area,hideUHS:()=>st.hide,rerender:()=>render(),onQuality:openQuality,onFlow:()=>go('flow'),onTab:k=>{st.sub[k]='spec';go(k);}});
+EXV.init({area:()=>st.area,hideUHS:()=>st.hide,rerender:()=>render()});
+SGV.init({area:()=>st.area,hideUHS:()=>st.hide,rerender:()=>render()});
+DHUB.init({rerender:()=>render()});WFC.init({area:()=>st.area,rerender:()=>render(),goSub:k=>{st.sub.wf=k;save();render();}});FCV.init({area:()=>st.area,hideUHS:()=>st.hide,rerender:()=>render()});
+TK.bar(document.getElementById('bar'),{note:()=>'Latest published month on or before the chosen month: elective to October 2026, staff to September 2026, sickness to August 2026, finance by quarter to September 2026. Doctors by specialty: September 2025 and 2026.',defaultKey:'r_wl',defaultOrg:()=>RES.state().tr||st.area});
+function frame(id){const f=document.querySelector('#'+id+' iframe');if(!f.src)f.src=f.dataset.src;return f;}
+function openQuality(svc){go('qual');const f=frame('p-qual');const apply=()=>{try{const Q=f.contentWindow.__QA;if(!Q)return false;Q.set({svSel:svc,area:st.area});Q.goTab('service');return true;}catch(e){return false;}};
+  if(!apply()){let n=0;const t=setInterval(()=>{if(apply()||++n>40)clearInterval(t);},250);}}
+function go(d){st.d=d;save();try{history.replaceState(null,'','#'+d);}catch(e){}render();window.scrollTo({top:0});}
+document.querySelector('nav.dom').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)go(b.dataset.d);});
+SB.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st.sub[st.d]=b.dataset.s;RES.set({tr:null});save();render();});
+M.addEventListener('click',e=>{if(st.d==='data'&&DHUB.click(e))return;if(st.d==='wf'&&['cost','tert','spall','speach'].includes(st.sub.wf)&&window.WFC&&WFC.click(e))return;if(st.d==='ex'){EXV.click(e);return;}if(st.d==='sg'||(st.d==='el'&&st.sub.el==='sg')){SGV.click(e);return;}if(FCV.click(e))return;if(SP.click(e))return;RES.click(e);});
+M.addEventListener('change',e=>{if(st.d==='wf'&&['cost','tert','spall','speach'].includes(st.sub.wf)&&window.WFC&&WFC.change(e))return;if(st.d==='ex'){EXV.change(e);return;}if(st.d==='sg'||(st.d==='el'&&st.sub.el==='sg')){SGV.change(e);return;}if(FCV.change(e))return;SP.change(e);});M.addEventListener('input',e=>{FCV.input(e);});
+function render(){
+  document.querySelectorAll('nav.dom [data-d]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.d===st.d)));const nv=document.querySelector('nav.dom'),ab=nv.querySelector('[aria-selected=true]');if(ab){const l=ab.offsetLeft,r=l+ab.offsetWidth;if(l<nv.scrollLeft||r>nv.scrollLeft+nv.clientWidth)nv.scrollLeft=Math.max(0,l-16);}
+  const isF=st.d==='flow'||st.d==='qual';
+  document.getElementById('p-flow').hidden=st.d!=='flow';document.getElementById('p-qual').hidden=st.d!=='qual';document.getElementById('p-main').hidden=isF;
+  if(st.d==='flow')frame('p-flow');if(st.d==='qual')frame('p-qual');if(isF)return;
+  const subs=SUBS[st.d];if(!subs.some(s=>s[0]===st.sub[st.d]))st.sub[st.d]=subs[0][0];const sub=st.sub[st.d];
+  SB.innerHTML=subs.length>1?subs.map(([k,l])=>`<button type="button" data-s="${k}" aria-pressed="${k===sub}">${l}</button>`).join(''):'';
+  document.querySelectorAll('#p-main .tk-bar').forEach(b=>b.style.display=st.d==='fc'?'none':'');
+  if(st.d==='ex'){document.querySelectorAll('#p-main .tk-bar').forEach(b=>b.style.display='none');M.innerHTML='<div class="rs">'+EXV.view()+'</div>';return;}
+  const EBAN=st.d==='el'?'<div class="ebn" role="note"><b>Published data only.</b> This tab uses publicly held NHS data. A fully costed model for meeting the national referral to treatment standards needs Model Hospital data, GIRFT data and the Waiting List Minimum Data Set (WLMDS), together with commissioning data: contracted activity plans and values, and activity against plan.</div>':'';
+  if(st.d==='el'&&sub==='sg'){document.querySelectorAll('#p-main .tk-bar').forEach(b=>b.style.display='none');M.innerHTML=EBAN+'<div class="rs">'+SGV.view()+'</div>';return;}
+  if(st.d==='data'){document.querySelectorAll('#p-main .tk-bar').forEach(b=>b.style.display='none');M.innerHTML=DHUB.view();return;}
+  if(st.d==='fc'){M.innerHTML='<div class="rs">'+(sub==='tr'?FCV.byTrust():sub==='plan'?FCV.plan():sub==='cost'?FCV.cost():sub==='how'?FCV.how():FCV.overview())+'</div>';return;}
+  if(st.d==='wf'&&['cost','tert','spall','speach'].includes(sub)){M.innerHTML=WFC.view(sub);return;}
+  const rsub=st.d==='wf'&&sub==='xsig'?'sig':st.d==='wf'&&sub==='xsum'?'sum':{el:'el',fin:'fi',wf:'wf'}[st.d];
+  const tr=RES.state().tr;
+  let html;
+  if(tr){RES.set({sub:rsub,tr});html=RES.view({noTitle:true});}
+  else if(sub==='spec'){html='<div class="rs">'+(st.d==='el'?SP.elective():SP.workforce())+'</div>';}
+  else{RES.set({sub:rsub,tr:null});html=RES.view({noTitle:true});}
+  const WHL=st.d==='wf'&&sub==='ov'&&!tr&&window.WFC?'<div class="rs">'+WFC.highlights()+'</div>':'';
+  M.innerHTML=EBAN+WHL+html;}
+render();
+})();
+</script>
+</body>
+</html>

@@ -110,5 +110,5 @@ function click(e){const g=e.target.closest('[data-wfc-go]');if(g){e.preventDefau
   return false;}
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.wfc-d')){st.open[d.dataset.wfcK]=d.open;save();}},true);
 function change(){return false;}
-window.WFC={init(o){O=o;},view,click,change,highlights};
+window.WFC={init(o){O=o;},view,click,change,highlights,api:{trow,tertAvg,median,mean,SE17,FOCUS,nm,pct,gbp,m1,n0,n1},tertTable:tertView};
 })();

@@ -12,7 +12,9 @@ This folder lets a scheduled Claude run refresh the app's data. Everything is pu
    - South East = sum of its trusts for counts; England within 0.5% of the publisher's headline figure;
    - the app opens in a headless browser on every tab and Data section with no console errors (desktop 1280 px and phone 390 px);
    - the latest period label in the app's notes and source lines is updated (search for the old month name).
+5a. If any flow source changed, regenerate `plan90_data.js` (the 90% plan used by the executive summary) with `scripts/export_plan90.py`: serve the app folder locally and run it headlessly; it reads `window.apPlan90` from the Flow tab for the South East, each ICB and each trust.
 6. If all checks pass, publish the changed files to the artifact and update `period` in `manifest.json`. If any check fails, publish nothing for that source and report it.
+6a. Save the same changed files to the private GitHub repository aabirchakraborty/se-health-system-intelligence: attach it with push access, clone it, copy the changed files in, commit with a message naming the sources and periods, and push to main.
 7. Write a short report: sources updated (old → new period), sources with nothing new, sources that failed and why.
 
 Do not change the app's layout, wording or assumptions during an update. Do not update the public Flow app (a separate artifact) unless asked.

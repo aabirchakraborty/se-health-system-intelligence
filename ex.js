@@ -109,37 +109,70 @@ function view(){const F=window.FCV&&window.FCV.api;if(!F)return '<p>Forecast not
   const qual=QD?`<div class="ex-tw"><table><thead><tr><th scope="col">Trust</th><th>Mortality (SHMI)</th><th>CQC overall (inspected)</th><th>Cancer: diagnosis within 28 days</th><th>Cancer: treated within 62 days</th><th>Inpatients who would recommend</th><th>Stroke (SSNAP level, score)</th><th>Hip fracture surgery on day of or after admission</th><th>Concerns logged</th></tr></thead><tbody>${codes.map(qrow).join('')}
    <tr class="sub"><td>England</td><td>1.00</td><td>Good or better</td><td>${eF!=null?eF.toFixed(0)+'%':'–'}</td><td>${e6!=null?e6.toFixed(0)+'%':'–'}</td><td>${eFFT?eFFT.eng+'%':'–'}</td><td>median score 45</td><td>58%</td><td></td></tr></tbody></table></div>
    <p class="ex-note"><span class="ex-bad" style="padding:1px 5px;border-radius:4px">Red</span> = worse than England (SHMI above 1.00; CQC requires improvement or inadequate; stroke score below the national median of 45.1; hip fracture surgery below the national 58%). Arrows compare with the previous assessment: <span class="ex-up">▲▼</span> better, <span class="ex-dn">▲▼</span> worse, → no change, · no earlier figure held. Previous figures are held for SHMI (previous 12-month period, to January 2026) and cancer (September 2026, against October 2026). CQC, Friends and Family Test, SSNAP and hip fracture figures have no earlier assessment in the app yet.</p>`:'';
+  const qReds=c=>{if(!QD)return null;let r=0,n=0;const s=QD.shmi&&QD.shmi[c];if(s){n++;if(s.v>1)r++;}const cq=(QD.cqc||[]).find(x=>x.code===c);if(cq&&cq.overall){n++;if(/requires|inadequate/i.test(cq.overall))r++;}
+    const fd=QP&&QP.fds[c],c6=QP&&QP.c62[c];if(fd&&fd[1]!=null&&eF!=null){n++;if(fd[1]<eF)r++;}if(c6&&c6[1]!=null&&e6!=null){n++;if(c6[1]<e6)r++;}const ff=eFFT&&eFFT.v[c];if(ff){n++;if(ff.pos<eFFT.eng)r++;}
+    const ss=(QD.ssnap||[]).filter(x=>x.t===c);if(ss.length){n++;if(ss.reduce((a,x)=>a+x.score,0)/ss.length<45.1)r++;}const hf=(QD.nhfd||[]).filter(x=>x.t===c);if(hf.length){n++;if(hf.reduce((a,x)=>a+x.early*x.n,0)/hf.reduce((a,x)=>a+x.n,0)<58)r++;}return {r,n,shmi:s?s.v:null};};
+  // ---- the plan to fix flow (90% occupancy, no corridor care)
+  const PL=window.PLAN90||{};const pcode=who||(area==='SE'?'SE':area);const P=PL[pcode];const G=v=>v==null||isNaN(v)?'–':(v<0?'−':'')+'£'+(Math.abs(v)/1e6).toFixed(1)+'m';
+  const planT=P?`<div class="ex-tw"><table><thead><tr><th scope="col">Action</th><th>Beds a day</th><th>Cost a year</th><th>Net for the system a year</th><th>Feasibility</th><th>Owner</th></tr></thead><tbody>
+   ${P.rows.slice().sort((a,b)=>(a.k==='esc')-(b.k==='esc')||b.beds-a.beds).map(r=>`<tr><td style="white-space:normal;min-width:16em">${esc(r.label)}</td><td>${n0(r.beds)}</td><td>${G(r.cost)}</td><td class="${r.net<0?'ex-b':'ex-g'}">${G(r.net)}</td><td style="white-space:normal">${r.feas?esc(r.feas[0]+' · '+r.feas[1]):''}</td><td style="white-space:normal">${esc(r.owner)}</td></tr>`).join('')}
+   <tr class="sub"><td>Plan total</td><td>${n0(P.rows.reduce((a,r)=>a+r.beds,0))}</td><td>${G(P.cost)}</td><td>${G(P.net)}</td><td></td><td></td></tr>
+   <tr><td style="white-space:normal">Operating rule: every freed bed takes a patient out of the ED (protected admission beds; a ward within an hour of the decision to admit)</td><td>–</td><td>£0.0m</td><td>–</td><td>High · 1 to 3 months</td><td>Acute trust</td></tr></tbody></table></div>`:'<p class="ex-note">Plan not available.</p>';
+  const val=P?P.cost+P.net:0;
+  const moneyT=P?`<div class="ex-tw"><table><thead><tr><th scope="col">£m a year, at full effect</th><th>Plan</th></tr></thead><tbody>
+   <tr><td>Cost of the actions (care packages, rehab beds, community response, virtual wards, staff time, extra beds)</td><td>${G(-P.cost)}</td></tr>
+   <tr><td>Value of the bed days freed (at £562 a bed day)</td><td>${G(val)}</td></tr>
+   <tr><td>of which cash-releasing if beds are closed or not opened (30% assumption)</td><td>${G(val*0.3)}</td></tr>
+   <tr class="sub"><td>Net for the system (value less cost)</td><td>${G(P.net)}</td></tr>
+   <tr class="sub"><td>Net cash (cash-releasing value less cost)</td><td class="${val*0.3-P.cost<0?'ex-b':'ex-g'}">${G(val*0.3-P.cost)}</td></tr></tbody></table></div>`:'';
+  const icbPlans=(!who&&area==='SE')?`<h3>The same aim, ICB by ICB</h3><div class="ex-tw"><table><thead><tr><th scope="col">ICB</th><th>Busiest month occupancy, all patients needing a bed</th><th>Beds to free or find</th><th>Actions</th><th>Extra beds</th><th>Cost a year</th><th>Net a year</th></tr></thead><tbody>${['QRL','QKS','S9B9J','S0E4D'].map(k=>{const q=PL[k];return q?`<tr><td>${esc(q.name)}</td><td>${pc(q.occ0,1)}</td><td>${n0(q.gap)}</td><td>${q.rows.filter(r=>r.k!=='esc').length}</td><td>${n0(q.esc)}</td><td>${G(q.cost)}</td><td>${G(q.net)}</td></tr>`:'';}).join('')}</tbody></table></div>`:'';
+  // ---- top and bottom three
+  const tN=tl.length,kk=Math.min(3,Math.floor(tN/2));const WA=window.WFC&&window.WFC.api;
+  const fr0=tl.map(c=>({c,v:PL[c]?PL[c].occ0:null,cc:PL[c]&&PL[c].gaBeds?(PL[c].ccED+(PL[c].ccWard||0))/PL[c].gaBeds*100:null,nc:PL[c]&&PL[c].gaBeds?PL[c].nctr/PL[c].gaBeds:null})).filter(x=>x.v!=null&&x.cc!=null&&x.nc!=null);
+  const rk=k=>{const o=fr0.slice().sort((a,b)=>a[k]-b[k]);o.forEach((x,i)=>x['r_'+k]=i);};rk('v');rk('cc');rk('nc');fr0.forEach(x=>x.score=(x.r_v+x.r_cc+x.r_nc)/3);const flowRank=fr0.sort((a,b)=>a.score-b.score);
+  const qRank=tl.map(c=>({c,q:qReds(c)})).filter(x=>x.q&&x.q.n).sort((a,b)=>a.q.r-b.q.r||(a.q.shmi||1)-(b.q.shmi||1));
+  let wRank=[];if(WA){const TA=WA.tertAvg();const dgh=WA.SE17.filter(o=>!WA.FOCUS.includes(o)).map(WA.trow);const med=WA.median(dgh.map(r=>r.perFce));wRank=tl.map(c=>{const r=WA.trow(c);const ref=WA.FOCUS.includes(c)?TA.perFce:med;return {c,v:r.perFce&&ref?r.perFce/ref-1:null,p:r.perFce,ref:WA.FOCUS.includes(c)?'tertiary average':'South East median'};}).filter(x=>x.v!=null).sort((a,b)=>a.v-b.v);}
+  const nmT=c=>esc(QN[c]||c);
+  const box=(t,best,worst,fmt,note)=>`<div class="ex-p"><h3 style="margin-top:0">${t}</h3><div style="font-size:13px;line-height:1.5"><b class="ex-g">Top ${best.length}</b><ol style="margin:2px 0 6px;padding-left:20px">${best.map(x=>`<li>${nmT(x.c)}: ${fmt(x)}</li>`).join('')}</ol><b class="ex-b">Bottom ${worst.length}</b><ol style="margin:2px 0 0;padding-left:20px">${worst.map(x=>`<li>${nmT(x.c)}: ${fmt(x)}</li>`).join('')}</ol></div><p class="ex-note" style="margin:6px 0 0">${note}</p></div>`;
+  const tb=kk>0?`<div class="ex-row">${box('Flow',flowRank.slice(0,kk),flowRank.slice(-kk).reverse(),x=>`${x.cc.toFixed(1)} corridor patients per 100 beds; ${pc(x.nc,0)} of beds held by patients ready to leave; ${pc(x.v,0)} of beds needed in the busiest month`,'Ranked on three measures equally: corridor care per 100 beds (October 2026), share of beds held by patients ready to leave, and patients needing a bed in the busiest month of a bad flu winter as a share of beds open.')}
+   ${box('Quality',qRank.slice(0,kk),qRank.slice(-kk).reverse(),x=>`${x.q.r} of ${x.q.n} measures worse than England${x.q.shmi!=null?'; SHMI '+x.q.shmi.toFixed(2):''}`,'Ranked by the number of measures in the quality table worse than England, then by SHMI.')}
+   ${wRank.length?box('Workforce against activity',wRank.slice(0,kk),wRank.slice(-kk).reverse(),x=>`£${Math.round(x.p).toLocaleString('en-GB')} pay cost an episode (${x.v>=0?'+':'−'}${Math.abs(Math.round(x.v*100))}% against the ${x.ref})`,'Estimated pay cost per admitted episode against the South East median for district hospitals, and against other English tertiary centres for Oxford and Southampton.'):''}</div>
+   <p class="ex-note">Rankings use published data and simple rules; they are prompts for questions, not league tables. Small differences are not meaningful.</p>`:'';
+  // ---- workforce against activity tables
+  let wfT='',tertT='';if(WA){const ICBS=[['QRL','Hampshire and Isle of Wight'],['QKS','Kent and Medway'],['S9B9J','Surrey and Sussex'],['S0E4D','Thames Valley']].filter(([k])=>area==='SE'||k===area);const TA=WA.tertAvg();const dgh=WA.SE17.filter(o=>!WA.FOCUS.includes(o)).map(WA.trow);const med=WA.median(dgh.map(r=>r.perFce));
+    const ICBOF=window.TKS&&window.TKS.icb||{};const icbOf=c=>(window.RESX&&window.RESX.x[c]&&window.RESX.x[c].icb)||ICBOF[c];
+    const row=(r,lab,cls,ref,refL)=>`<tr class="${cls||''}"><td>${lab}</td><td>${WA.n0(r.all)}</td><td>${WA.n0(r.doc)}</td><td>${WA.n0(r.nur)}</td><td>${WA.m1(r.cost)}</td><td>${WA.n0(r.fce)}</td><td>${WA.n1(r.staffK)}</td><td>${WA.gbp(r.perFce)}</td><td class="${ref&&r.perFce>ref*1.1?'ex-b':ref&&r.perFce<ref*0.9?'ex-g':''}">${ref?WA.pct(r.perFce,ref)+' <span class="ex-note">'+refL+'</span>':''}</td></tr>`;
+    let body='';const tot={all:0,doc:0,nur:0,cost:0,fce:0};
+    for(const [k,lab] of ICBS){const R=WA.SE17.filter(c=>icbOf(c)===k).map(WA.trow);const s={all:0,doc:0,nur:0,cost:0,fce:0};R.forEach(r=>{for(const x in s)s[x]+=r[x]||0;});for(const x in tot)tot[x]+=s[x];s.staffK=s.all/s.fce*1000;s.perFce=s.cost/s.fce;
+      body+=row(s,'<b>'+esc(lab)+' ICB</b>','sub',null,'')+R.map(r=>WA.FOCUS.includes(r.o)?row(r,'&nbsp;&nbsp;'+nmT(r.o)+' (tertiary)','',TA.perFce,'v tertiary avg'):row(r,'&nbsp;&nbsp;'+nmT(r.o),'',med,'v SE median')).join('');}
+    tot.staffK=tot.all/tot.fce*1000;tot.perFce=tot.cost/tot.fce;
+    wfT=`<div class="ex-tw"><table><thead><tr><th scope="col">ICB and acute trust</th><th>Staff in post (FTE)</th><th>Doctors</th><th>Nurses</th><th>Estimated pay cost a year</th><th>Episodes 2025-26</th><th>Staff per 1,000 episodes</th><th>Pay cost per episode</th><th>Against comparator</th></tr></thead><tbody>${body}${area==='SE'?row(tot,'<b>South East, 17 acute trusts</b>','sub',null,''):''}</tbody></table></div>`;
+    const tv=WA&&window.WFC.tertTable?window.WFC.tertTable():'';tertT=tv.replace(/<h3>[^<]*<\/h3>/,'');}
   const softList=who&&QD?(QD.soft||[]).filter(x=>x.t===who).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,3):[];
   // ---- key points
-  const yr=Y['2028/29'];const pnet=provNet(yr),inet=icbNet(yr);
-  const pts=[`Corridor care: ${n0(last(cc))} patients a day in October 2026. Freeing about ${n0(B.freed)} beds (${pc(B.freed/Math.max(1,B.agg.nctr[0]+B.freed*0),0).replace(/.*/,'')}mainly by cutting delays for patients ready to leave) clears it ${zi?'by '+F.labL(zi):'within the plan period'}, against the December 2027 aim.`,
-   `Elective: ${lp==null?'–':lp.toFixed(0)+'%'} waiting under 18 weeks now; the plan reaches ${fp[F.idx('2027-03')].toFixed(0)}% in March 2027 and ${fp[L].toFixed(0)}% in March 2029.`,
-   `Flow costs in 2028/29: ${pnet>=0?'savings of ':'a cost of '}${money(Math.abs(pnet)).replace(/[+−]/,'')} a year to the provider and a cost of ${money(Math.abs(inet)).replace(/[+−]/,'')} a year to the ICB for community capacity, with about ${n0(W.p1+W.p2)} community staff. One-off costs total ${money(B.wf.upF).replace('+','')}.`,
-   `Elective recovery costs and workforce are not estimated: they need contract and activity data held by commissioning teams.`];
+  const pts=[];
+  if(P){const top=P.rows.filter(r=>r.k!=='esc').sort((a,b)=>b.beds-a.beds).slice(0,3);
+    pts.push(`Corridor care: ${n0(last(cc))} patients a day in October 2026. To reach 90% occupancy with no corridor care in the busiest month (${esc(P.month)}, bad flu winter), about ${n0(P.gap)} beds must be freed or found: ${pc(P.occ0,1)} of beds are needed then, against a 90% aim.`);
+    pts.push(`The plan: ${P.rows.filter(r=>r.k!=='esc').length} actions${P.esc?` and ${n0(P.esc)} extra beds`:''}, led by: ${top.map(r=>esc(r.label.replace(/ \(.*\)$/,''))+' ('+n0(r.beds)+' beds)').join('; ')}.`);
+    pts.push(`Money: the actions cost about ${G(P.cost)} a year; the bed days freed are worth about ${G(val)} a year (${G(P.net)} net for the system). Only part of that value is cash: if 30% is released, the net cash position is ${G(val*0.3-P.cost)}.`);}
+  pts.push(`These are model plans from published data. Each ICB and provider will need a bespoke plan built with local data: who owns each action, when, and at what cost.`);
+  if(qRank.length){const hi=qRank.filter(x=>x.q.shmi!=null&&QD.shmi[x.c]&&QD.shmi[x.c].band===1);pts.push(`Quality: ${hi.length?hi.map(x=>nmT(x.c)).join(', ')+' '+(hi.length>1?'have':'has')+' higher-than-expected mortality (SHMI). ':''}See the quality table and the top and bottom three below.`);}
   const tsel=`<label style="font-size:13px;color:#3c4757">Provider<select class="ex-sel" data-ex-who aria-label="Provider"><option value="">${esc(F.ICBN[area])}: all acute trusts${area==='SE'?'':' (ICB view)'}</option>${tl.map(c=>`<option value="${c}" ${c===who?'selected':''}>${esc(T[c].name)}</option>`).join('')}</select></label>`;
   return css+`<div class="ex">${tsel}
   <h2>${esc(nm)}: plan for acute inpatient care</h2>
-  <div class="ex-aims"><div class="ex-aim"><b>1. Right place, right care, on time</b><span>No corridor care and no patients in the wrong environment by ${F.labL(F.st().ctgt)}.</span></div><div class="ex-aim"><b>2. Elective recovery</b><span>70% waiting under 18 weeks by March 2027 and 92% by March 2029, as national planning guidance sets.</span></div></div>
+  <div class="ex-aims"><div class="ex-aim"><b>Right place, right care, on time</b><span>No corridor care and occupancy at 90% or below by December 2027, with ambulance handovers and 4- and 12-hour waits no longer held up by a lack of beds.</span></div></div>
   <div class="ex-key"><b>Key points</b><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>
-  <h2>Flow: right place, right care, on time</h2>
-  <h3>Where things stand</h3>${tilesF}
-  <h3>Plan and forecast</h3><div class="ex-row"><div class="ex-p"><h3>Corridor care, patients a day</h3>${ch1}</div></div>${msF}
-  <p class="ex-note">Plan: for each trust, beds freed by cutting delays for patients ready to leave (and other bed release where needed) by ${F.labL(F.st().ctgt)}. Change targets and assumptions in Data, Forecast and plans, Data guide.</p>
-  <h3>Costs and savings</h3>${costs}
-  <p class="ex-note">One-off costs are split across 2026/27 and 2027/28. Community capacity grows with the bed release to the target date. Savings are from beds closed and from no longer staffing corridor care. Estimates from published data and editable planning assumptions, not trusts’ own plans.</p>
-  <h3>Workforce needed</h3>${wft}
-  <p class="ex-note">Community staff are the pay share (${A.payShare}%) of the community capacity cost, at £${n0(A.cP1)} a home support worker and £${n0(A.cP2)} a rehab staff member a year. Recruitment and induction £${n0(A.recruit)} per person. Costs are the full-year cost once all staff are in post.</p>
-  <h2>Elective care transformation</h2>
-  <h3>Where things stand</h3>${tilesE}
-  <h3>Plan and forecast</h3><div class="ex-row"><div class="ex-p"><h3>Waiting under 18 weeks</h3>${ch2}</div></div>${msE}
-  <p class="ex-note">Waiting list forecast from published referral to treatment data: productivity raised toward the South East top quarter, with extra capacity for the remaining gap to 92%.</p>
-  <div class="ex-key" style="border-color:#e2c27a;background:#fdf8ec"><b>Costs and workforce for elective recovery: not calculated</b>
-   <p style="margin:4px 0 0">Elective recovery cannot be costed reliably, or its workforce estimated, from publicly held data. Doing so needs data from the commissioning teams:</p>
-   <ul><li>each trust’s contracted activity plan and value (indicative activity plan, aligned payment and incentive)</li>
-   <li>activity delivered against plan, by specialty and point of delivery</li>
-   <li>length of stay, day case and same-day admission rates by trust and specialty</li>
-   <li>capacity plans: theatre, outpatient, diagnostic and bed capacity, and the staff needed by specialty</li>
-   <li>independent sector and insourcing use, and prices</li></ul></div>
+  <h2>Flow: where things stand</h2>${tilesF}
+  <h3>Corridor care: history and trajectory</h3><div class="ex-row"><div class="ex-p">${ch1}</div></div>${msF}
+  <h2>The plan to reach zero corridor care and 90% occupancy</h2>
+  <div class="ex-key" style="border-color:#e2c27a;background:#fdf8ec">${P?`<b>${esc(P.name)}, busiest month ${esc(P.month)}:</b> about ${n0(P.need)} patients need a bed against ${n0(P.beds)} open (${pc(P.occ0,1)}). Freeing or finding ${n0(P.gap)} beds brings this to 90%.`:''} The actions below are chosen by the model from published data, highest feasibility first and then largest effect. <b>Plans will be bespoke for each ICB and provider</b>: these show the scale and mix of change needed, not an agreed plan. Each trust’s and ICB’s own version is in Flow, Current position, Where to focus the improvement plan.</div>
+  ${planT}${icbPlans}
+  <h3>What the plan costs and saves</h3>${moneyT}
+  <p class="ex-note">Costs and values are a year at full effect, from the Flow tab’s finance assumptions: home care and care homes at DHSC adult social care unit costs, rehab beds at £400 a day, staff time at £60 a bed day freed, urgent community response and virtual wards at their unit costs, extra beds at the escalation rate. A bed day freed is valued at £562; it becomes cash only if beds are closed or not opened. Ambulance handovers and 4- and 12-hour waits are expected to improve as exit block goes; where they do not, the cause is in the ED (processes, staffing, layout).</p>
+  <h2>Top and bottom three</h2>${tb}
+  <h2>Workforce against activity</h2>${wfT}
+  <p class="ex-note">Estimated pay cost (doctors at each trust’s grade mix on 2026/27 scales; nurses £56,000; other staff £40,000, all with employer costs) against admitted episodes (HES 2025-26). District hospitals are compared with the South East median; Oxford and Southampton with the other English tertiary centres. Staff in post leaves out bank and agency staff, and admitted episodes leave out outpatients, A&E and community work: read with the caveats on the Workforce tab.</p>
+  <h3>English tertiary centres</h3>${tertT}
   <h2>Trust context</h2>${tilesC}
   <h2>Quality</h2>${qual}${softList.length?`<div class="ex-key" style="margin-top:8px"><b>Latest concerns logged</b><ul>${softList.map(x=>`<li>${esc(x.date)}: ${esc(x.title)}</li>`).join('')}</ul></div>`:''}
   <p class="ex-note">Quality figures as in the Quality tab: SHMI August 2025 to July 2026; CQC ratings as last inspected; cancer waiting times October 2026; inpatient Friends and Family Test; SSNAP; National Hip Fracture Database. Concerns logged are regulator, inquest and media items held in the Quality tab.</p></div>`;}
